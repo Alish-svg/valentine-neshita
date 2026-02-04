@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Neshita Baby 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.6);
+      animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(15px);
+      padding: 40px 30px;
+      border-radius: 30px;
+      text-align: center;
+      color: white;
+      width: 360px;
+      z-index: 10;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+    }
+
+    h1 { font-size: 2.2rem; }
+    h2 { font-weight: 300; margin: 10px 0 20px; }
+    p { margin-bottom: 30px; }
+
+    .buttons {
+      position: relative;
+      height: 150px;
+    }
+
+    button {
+      padding: 12px 30px;
+      border-radius: 30px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background: white;
+      color: #ff4d6d;
+      left: 50%;
+      transform: translateX(-50%);
+      font-weight: 600;
+    }
+
+    #noBtn {
+      background: #ffccd5;
+      color: #b00020;
+      left: 50%;
+      top: 80px;
+      transform: translateX(-50%);
+      animation: shake 0.4s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(-50%) rotate(0deg); }
+      25% { transform: translateX(-48%) rotate(2deg); }
+      50% { transform: translateX(-52%) rotate(-2deg); }
+      75% { transform: translateX(-48%) rotate(2deg); }
+      100% { transform: translateX(-50%) rotate(0deg); }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card" id="card">
+  <h1>Hey Neshita Baby 💖</h1>
+  <h2>Will you be my Valentine?</h2>
+  <p>You make my world brighter every day ✨</p>
+
+  <div class="buttons">
+    <button id="yesBtn" onclick="yesClick()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😂</button>
+  </div>
+</div>
+
+<script>
+  let yesSize = 1;
+
+  function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    const x = Math.random() * 240 - 120;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+    yesSize += 0.15;
+    yesBtn.style.transform = `translateX(-50%) scale(${yesSize})`;
+
+    const laughs = ["No 😂", "Hehe 😜", "Nice try 😝", "You can't 😆"];
+    noBtn.innerText = laughs[Math.floor(Math.random() * laughs.length)];
+  }
+
+  function yesClick() {
+    startConfetti();
+    document.getElementById("card").innerHTML = `
+      <h1>YAAAAAY 💖🎉</h1>
+      <p>
+        Neshita Baby said YES 😍<br><br>
+        Best Valentine ever 💝💝
+      </p>
+    `;
+  }
+
+  // Confetti + Fireworks
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+
+  function startConfetti() {
+    for (let i = 0; i < 250; i++) {
+      particles.push({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        r: Math.random() * 6 + 4,
+        dx: (Math.random() - 0.5) * 10,
+        dy: (Math.random() - 0.5) * 10,
+        color: `hsl(${Math.random() * 360}, 100%, 70%)`
+      });
+    }
+    animateConfetti();
+  }
+
+  function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, i) => {
+      p.x += p.dx;
+      p.y += p.dy;
+      p.dy += 0.1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      if (p.y > canvas.height) particles.splice(i, 1);
+    });
+    if (particles.length > 0) requestAnimationFrame(animateConfetti);
+  }
+
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 25 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 9000);
+  }, 250);
+</script>
+
+</body>
+</html>
